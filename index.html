@@ -333,6 +333,12 @@ const DAYS=[
  {id:"sun",n:L("Sunday","Ravivaar","रविवार","ಭಾನುವಾರ"),s:L("Sun","Ravi","रवि","ಭಾನು"),cook:false,
   B:[S.sevaiyan,S.boiled(2)],L:[S.pulao,S.raita],D:[S.cheat]},
 ];
+const OB=L("Office day: no cooking. Oats jar made the night before, eaten at your desk ~9:15","Office ka din: kuch nahi banana. Oats jar raat ko bana, office mein ~9:15 khao","ऑफिस का दिन: कुछ नहीं बनाना। ओट्स जार रात को बना, ऑफिस में ~9:15 खाएं","ಕಚೇರಿ ದಿನ: ಅಡುಗೆ ಬೇಡ. ಹಿಂದಿನ ರಾತ್ರಿಯ ಓಟ್ಸ್ ಜಾರ್, ಕಚೇರಿಯಲ್ಲಿ ~9:15");
+const HOME_B=L("After the gym, around 9:45 (with standup on Wed/Fri) · cook leaves batter or chopped veg ready, you finish it on the tawa in 5 min","Gym ke baad, ~9:45 (Budh/Shukra standup ke saath) · cook ghol ya kati sabzi ready rakhe, aap 5 min mein tawe par banao","जिम के बाद, ~9:45 (बुध/शुक्र स्टैंडअप के साथ) · कुक घोल या कटी सब्ज़ी तैयार रखे, आप 5 मिनट में तवे पर बनाएं","ಜಿಮ್ ನಂತರ, ~9:45 (ಬುಧ/ಶುಕ್ರ ಸ್ಟ್ಯಾಂಡಪ್ ಜೊತೆ) · ಅಡುಗೆಯವರು ಹಿಟ್ಟು ಅಥವಾ ಕತ್ತರಿಸಿದ ತರಕಾರಿ ಸಿದ್ಧವಿಡಲಿ, ನೀವು 5 ನಿಮಿಷದಲ್ಲಿ ತವಾದಲ್ಲಿ ಮಾಡಿ");
+const HOME_L=L("1:30 pm · main meal of the day","1:30 dopahar · din ka mukhya khaana","दोपहर 1:30 · दिन का मुख्य भोजन","ಮಧ್ಯಾಹ್ನ 1:30 · ದಿನದ ಮುಖ್ಯ ಊಟ");
+const OFFICE_L=L("1:00 pm, from the lunch box","1:00 dopahar, lunch box se","दोपहर 1:00, लंच बॉक्स से","ಮಧ್ಯಾಹ್ನ 1:00, ಊಟದ ಡಬ್ಬಿಯಿಂದ");
+const SUN_B=L("After the gym, around 9:45 · you make it, no cook on Sunday","Gym ke baad, ~9:45 · khud banao, Ravivaar cook nahi","जिम के बाद, ~9:45 · खुद बनाएं, रविवार कुक नहीं","ಜಿಮ್ ನಂತರ, ~9:45 · ನೀವೇ ಮಾಡಿ, ಭಾನುವಾರ ಅಡುಗೆಯವರಿಲ್ಲ");
+const mealLabel=(d,k,def)=>(!d.cook&&k==="B")?SUN_B:d.office?(k==="B"?OB:k==="L"?OFFICE_L:def):(k==="B"?HOME_B:k==="L"?HOME_L:def);
 const MEALS=[["B",L("Breakfast","Nashta","नाश्ता","ಬೆಳಗಿನ ತಿಂಡಿ"),L("7:45 am · cook comes 7:00–8:00","7:45 subah · cook 7:00–8:00","सुबह 7:45 · कुक 7:00–8:00","ಬೆಳಿಗ್ಗೆ 7:45 · ಅಡುಗೆಯವರು 7:00–8:00")],
  ["L",L("Lunch","Lunch","दोपहर का खाना","ಮಧ್ಯಾಹ್ನದ ಊಟ"),L("1:00–1:30 pm · main meal of the day","1:00–1:30 dopahar · din ka mukhya khaana","दोपहर 1:00–1:30 · दिन का मुख्य भोजन","ಮಧ್ಯಾಹ್ನ 1:00–1:30 · ದಿನದ ಮುಖ್ಯ ಊಟ")],
  ["D",L("Dinner","Dinner","रात का खाना","ರಾತ್ರಿ ಊಟ"),L("7:30 pm · cooked fresh 6:30–7:15 · light, no curd","7:30 raat · cook 6:30–7:15 taaza banaye · halka, dahi nahi","रात 7:30 · कुक 6:30–7:15 ताज़ा बनाए · हल्का, दही नहीं","ರಾತ್ರಿ 7:30 · ಅಡುಗೆಯವರು 6:30–7:15 ತಾಜಾ · ಹಗುರ, ಮೊಸರು ಬೇಡ")]];
@@ -342,16 +348,16 @@ const DAILY=[
  {name:L("Morning, home days: walnuts + flax (office days: already in the oats jar)","Subah, ghar wale din: akhrot + alsi (office ke din: oats jar mein hai)","सुबह, घर वाले दिन: अखरोट + अलसी (ऑफिस के दिन: ओट्स जार में है)","ಬೆಳಿಗ್ಗೆ, ಮನೆಯ ದಿನ: ಅಕ್ರೋಟ್ + ಅಗಸೆ (ಕಚೇರಿ ದಿನ: ಓಟ್ಸ್ ಜಾರ್‌ನಲ್ಲಿದೆ)"),pro:"~6 g",
   ing:[["15 g",L("Walnuts (4–5 halves), soaked overnight","Akhrot (4–5), raat bhar bhige","अखरोट (4–5), रात भर भीगे","ಅಕ್ರೋಟ್ (4–5), ರಾತ್ರಿ ನೆನೆಸಿದ")],["10 g",I.flax]],
   steps:[L("Eat the soaked walnuts on waking. Add flax to breakfast.","Bhige akhrot uthte hi khao. Alsi nashte mein.","भीगे अखरोट उठते ही खाएं। अलसी नाश्ते में।","ನೆನೆಸಿದ ಅಕ್ರೋಟ್ ಎದ್ದ ತಕ್ಷಣ ತಿನ್ನಿ. ಅಗಸೆ ತಿಂಡಿಗೆ.")]},
- {name:L("10:30 am: filter coffee","10:30 baje: filter coffee","10:30 बजे: फ़िल्टर कॉफ़ी","10:30: ಫಿಲ್ಟರ್ ಕಾಫಿ"),pro:"~8 g",
+ {name:L("Filter coffee, 1 hour after breakfast (office ~10:30, home ~11:00)","Filter coffee, nashte ke 1 ghante baad (office ~10:30, ghar ~11:00)","फ़िल्टर कॉफ़ी, नाश्ते के 1 घंटे बाद (ऑफिस ~10:30, घर ~11:00)","ಫಿಲ್ಟರ್ ಕಾಫಿ, ತಿಂಡಿಯ 1 ಗಂಟೆ ನಂತರ (ಕಚೇರಿ ~10:30, ಮನೆ ~11:00)"),pro:"~8 g",
   ing:[["250 ml",I.milk],["2 tsp",I.coffee],["1 tsp",I.jaggery]],
   steps:[L("Brew the decoction, add to hot milk, stir in jaggery.","Decoction banao, garam doodh mein milao, gud daalo.","डिकॉक्शन बनाएं, गरम दूध में मिलाएं, गुड़ डालें।","ಡಿಕಾಕ್ಷನ್ ಮಾಡಿ, ಬಿಸಿ ಹಾಲಿಗೆ ಸೇರಿಸಿ, ಬೆಲ್ಲ ಹಾಕಿ."),
    L("Only one cup, at least 1 hour after breakfast. No coffee or tea after 2 pm.","Sirf ek cup, nashte ke 1 ghante baad. 2 baje ke baad chai-coffee nahi.","सिर्फ एक कप, नाश्ते के 1 घंटे बाद। 2 बजे के बाद चाय-कॉफ़ी नहीं।","ಒಂದೇ ಕಪ್, ತಿಂಡಿಯ 1 ಗಂಟೆ ನಂತರ. 2 ಗಂಟೆಯ ನಂತರ ಚಹಾ-ಕಾಫಿ ಬೇಡ.")]},
- {name:L("11:30 am: one fruit, on its own","11:30 baje: ek phal, akele","11:30 बजे: एक फल, अकेले","11:30: ಒಂದು ಹಣ್ಣು, ಒಂಟಿಯಾಗಿ"),
+ {name:L("One fruit, on its own (office ~11:30, home ~12:00)","Ek phal, akele (office ~11:30, ghar ~12:00)","एक फल, अकेले (ऑफिस ~11:30, घर ~12:00)","ಒಂದು ಹಣ್ಣು, ಒಂಟಿಯಾಗಿ (ಕಚೇರಿ ~11:30, ಮನೆ ~12:00)"),
   ing:[["1",L("Orange, guava or amla","Santra, amrood ya amla","संतरा, अमरूद या आंवला","ಕಿತ್ತಳೆ, ಸೀಬೆ ಅಥವಾ ನೆಲ್ಲಿಕಾಯಿ")]],
   steps:[L("Fruit alone, never with a meal. The vitamin C also helps you absorb iron from dal and palak.","Phal akele, khaane ke saath nahi. Isse dal-palak ka iron bhi achhe se lagta hai.","फल अकेले, खाने के साथ नहीं। इससे दाल-पालक का आयरन भी अच्छे से मिलता है।","ಹಣ್ಣು ಒಂಟಿಯಾಗಿ, ಊಟದ ಜೊತೆ ಬೇಡ. ಬೇಳೆ-ಪಾಲಕ್‌ನ ಕಬ್ಬಿಣ ಹೀರಲು ಸಹಾಯ.")]},
- {name:L("5:30 pm, after gym: whey with milk","Shaam 5:30, gym ke baad: whey doodh ke saath","शाम 5:30, जिम के बाद: व्हे दूध के साथ","ಸಂಜೆ 5:30, ಜಿಮ್ ನಂತರ: ಹಾಲಿನೊಂದಿಗೆ ವೇ"),pro:"~31 g",
+ {name:L("Whey with milk, once a day (home days: with breakfast after the gym · office days: ~5:45 pm)","Whey doodh ke saath, din mein ek baar (ghar: gym ke baad nashte ke saath · office: ~5:45 shaam)","व्हे दूध के साथ, दिन में एक बार (घर: जिम के बाद नाश्ते के साथ · ऑफिस: शाम ~5:45)","ಹಾಲಿನೊಂದಿಗೆ ವೇ, ದಿನಕ್ಕೊಮ್ಮೆ (ಮನೆ: ಜಿಮ್ ನಂತರ ತಿಂಡಿ ಜೊತೆ · ಕಚೇರಿ: ಸಂಜೆ ~5:45)"),pro:"~31 g",
   ing:[[q(U.scoop),I.whey],["200 ml",I.milk]],
-  steps:[L("Shake whey in cold milk. No banana or fruit with it.","Whey thande doodh mein shake karo. Saath mein kela ya phal nahi.","व्हे ठंडे दूध में शेक करें। साथ में केला या फल नहीं।","ವೇ ತಣ್ಣನೆ ಹಾಲಿನಲ್ಲಿ ಶೇಕ್ ಮಾಡಿ. ಜೊತೆಗೆ ಬಾಳೆಹಣ್ಣು ಅಥವಾ ಹಣ್ಣು ಬೇಡ.")]},
+  steps:[L("Shake whey in cold milk. No banana or fruit with it. On Tuesday (rest day) still have it, around 5:30.","Whey thande doodh mein shake karo. Saath mein kela ya phal nahi. Mangalvaar (aaram ka din) bhi lo, ~5:30.","व्हे ठंडे दूध में शेक करें। साथ में केला या फल नहीं। मंगलवार (आराम का दिन) भी लें, ~5:30।","ವೇ ತಣ್ಣನೆ ಹಾಲಿನಲ್ಲಿ ಶೇಕ್ ಮಾಡಿ. ಜೊತೆಗೆ ಬಾಳೆಹಣ್ಣು ಅಥವಾ ಹಣ್ಣು ಬೇಡ. ಮಂಗಳವಾರ (ವಿಶ್ರಾಂತಿ) ಕೂಡ, ~5:30.")]},
 ];
 const GROCERY=[
  [I.egg,L("18 eggs","18 ande","18 अंडे","18 ಮೊಟ್ಟೆ")],[I.paneer,"200 g"],[I.chicken,"300 g"],
@@ -377,7 +383,8 @@ const TXT={
  rules:L("Kitchen rules","Kitchen ke niyam","रसोई के नियम","ಅಡುಗೆಮನೆ ನಿಯಮ"),
  weekGlance:L("Week at a glance","Hafta ek nazar mein","हफ्ता एक नज़र में","ವಾರ ಒಂದು ನೋಟದಲ್ಲಿ"),
 };
-const PREP=[L("Office days (Mon, Tue, Thu): keep the morning light. One dish + roti or rice + curd/salad in the lunch box. No breakfast to cook: the oats jar is made the night before.","Office ke din (Som, Mangal, Guru): subah halka rakho. Lunch box mein ek dish + roti ya chawal + dahi/salad. Nashta nahi banana: oats jar raat ko ban jata hai.","ऑफिस के दिन (सोम, मंगल, गुरु): सुबह हल्का रखें। लंच बॉक्स में एक डिश + रोटी या चावल + दही/सलाद। नाश्ता नहीं बनाना: ओट्स जार रात को बनता है।","ಕಚೇರಿ ದಿನ (ಸೋಮ, ಮಂಗಳ, ಗುರು): ಬೆಳಿಗ್ಗೆ ಹಗುರ. ಊಟದ ಡಬ್ಬಿಯಲ್ಲಿ ಒಂದು ಪದಾರ್ಥ + ರೊಟ್ಟಿ ಅಥವಾ ಅನ್ನ + ಮೊಸರು/ಸಲಾಡ್. ತಿಂಡಿ ಬೇಡ: ಓಟ್ಸ್ ಜಾರ್ ಹಿಂದಿನ ರಾತ್ರಿ ಸಿದ್ಧ."),
+const PREP=[L("Home days (Wed, Fri, Sat): Chandan eats breakfast after the gym, around 9:45. In the morning, keep the batter or chopped veg ready and covered, and boil eggs if needed. He makes the chilla, dosa, omelette or bhurji fresh in 5 minutes. Sevaiyan can be cooked and kept covered.","Ghar wale din (Budh, Shukra, Shani): Chandan gym ke baad ~9:45 nashta karte hain. Subah ghol ya kati sabzi dhak ke ready rakho, zarurat ho to ande ubaal do. Chilla, dosa, omelette ya bhurji woh khud 5 min mein banayenge. Sevaiyan bana ke dhak ke rakh sakte ho.","घर वाले दिन (बुध, शुक्र, शनि): चंदन जिम के बाद ~9:45 नाश्ता करते हैं। सुबह घोल या कटी सब्ज़ी ढककर तैयार रखें, ज़रूरत हो तो अंडे उबाल दें। चीला, डोसा, ऑमलेट या भुर्जी वे खुद 5 मिनट में बनाएंगे। सेवइयां बनाकर ढककर रख सकते हैं।","ಮನೆಯ ದಿನ (ಬುಧ, ಶುಕ್ರ, ಶನಿ): ಚಂದನ್ ಜಿಮ್ ನಂತರ ~9:45ಕ್ಕೆ ತಿಂಡಿ ತಿನ್ನುತ್ತಾರೆ. ಬೆಳಿಗ್ಗೆ ಹಿಟ್ಟು ಅಥವಾ ಕತ್ತರಿಸಿದ ತರಕಾರಿ ಮುಚ್ಚಿ ಸಿದ್ಧವಿಡಿ, ಬೇಕಿದ್ದರೆ ಮೊಟ್ಟೆ ಬೇಯಿಸಿ. ಚಿಲ್ಲಾ, ದೋಸೆ, ಆಮ್ಲೆಟ್, ಬುರ್ಜಿ ಅವರೇ 5 ನಿಮಿಷದಲ್ಲಿ ಮಾಡುತ್ತಾರೆ. ಶಾವಿಗೆ ಮಾಡಿ ಮುಚ್ಚಿಡಬಹುದು."),
+ L("Office days (Mon, Tue, Thu): keep the morning light. One dish + roti or rice + curd/salad in the lunch box. No breakfast to cook: the oats jar is made the night before.","Office ke din (Som, Mangal, Guru): subah halka rakho. Lunch box mein ek dish + roti ya chawal + dahi/salad. Nashta nahi banana: oats jar raat ko ban jata hai.","ऑफिस के दिन (सोम, मंगल, गुरु): सुबह हल्का रखें। लंच बॉक्स में एक डिश + रोटी या चावल + दही/सलाद। नाश्ता नहीं बनाना: ओट्स जार रात को बनता है।","ಕಚೇರಿ ದಿನ (ಸೋಮ, ಮಂಗಳ, ಗುರು): ಬೆಳಿಗ್ಗೆ ಹಗುರ. ಊಟದ ಡಬ್ಬಿಯಲ್ಲಿ ಒಂದು ಪದಾರ್ಥ + ರೊಟ್ಟಿ ಅಥವಾ ಅನ್ನ + ಮೊಸರು/ಸಲಾಡ್. ತಿಂಡಿ ಬೇಡ: ಓಟ್ಸ್ ಜಾರ್ ಹಿಂದಿನ ರಾತ್ರಿ ಸಿದ್ಧ."),
  L("Oats jar: you make it on Sunday night (for Monday); the cook makes it on Monday and Wednesday evening (for Tuesday and Thursday).","Oats jar: Ravivaar raat aap banao (Somvaar ke liye); Somvaar aur Budhvaar shaam cook banaye (Mangal aur Guru ke liye).","ओट्स जार: रविवार रात आप बनाएं (सोमवार के लिए); सोमवार और बुधवार शाम कुक बनाए (मंगल और गुरु के लिए)।","ಓಟ್ಸ್ ಜಾರ್: ಭಾನುವಾರ ರಾತ್ರಿ ನೀವು (ಸೋಮವಾರಕ್ಕೆ); ಸೋಮ ಮತ್ತು ಬುಧ ಸಂಜೆ ಅಡುಗೆಯವರು (ಮಂಗಳ, ಗುರುವಾರಕ್ಕೆ)."),
  L("Cook timings: morning 7:00–8:00 (breakfast, lunch, lunch box on Mon/Tue/Thu) and evening 6:30–7:15 (dinner, made fresh). No cook on Sunday.","Cook ka time: subah 7:00–8:00 (nashta, lunch, Som/Mangal/Guru ko lunch box) aur shaam 6:30–7:15 (dinner, taaza). Ravivaar cook nahi.","कुक का समय: सुबह 7:00–8:00 (नाश्ता, लंच, सोम/मंगल/गुरु को लंच बॉक्स) और शाम 6:30–7:15 (डिनर, ताज़ा)। रविवार कुक नहीं।","ಅಡುಗೆಯವರ ಸಮಯ: ಬೆಳಿಗ್ಗೆ 7:00–8:00 (ತಿಂಡಿ, ಊಟ, ಸೋಮ/ಮಂಗಳ/ಗುರು ಊಟದ ಡಬ್ಬಿ) ಮತ್ತು ಸಂಜೆ 6:30–7:15 (ರಾತ್ರಿ ಊಟ, ತಾಜಾ). ಭಾನುವಾರ ಇಲ್ಲ."),
  L("Buy fresh items twice a week (Sunday and Wednesday). Paneer keeps 4–5 days in water in the fridge.","Taaza saaman hafte mein 2 baar (Ravi aur Budh). Paneer paani mein fridge mein 4–5 din.","ताज़ा सामान हफ्ते में 2 बार (रवि और बुध)। पनीर पानी में फ्रिज में 4–5 दिन।","ತಾಜಾ ವಸ್ತು ವಾರಕ್ಕೆ 2 ಬಾರಿ (ಭಾನು, ಬುಧ). ಪನೀರ್ ನೀರಿನಲ್ಲಿ ಫ್ರಿಜ್‌ನಲ್ಲಿ 4–5 ದಿನ."),
@@ -432,46 +439,42 @@ function shopView(k){const sh=SHOP[k];
  ${PRINT?"":`<div><button class="clear" data-clear="${k}">${esc(t(L("Clear ticks","Tick hatao","टिक हटाएं","ಟಿಕ್ ತೆಗೆಯಿರಿ")))}</button></div>`}</div>`}
 
 /* ---------- routine (English) ---------- */
-const TT=[["6:15","Wake up · water · soaked walnuts and flax","Same"],
-["6:30–7:15","Brisk walk, ~5,000 steps (Sat: run · Sun: easy walk)","Same"],
-["7:00–8:00","Cook: lunch box only (one dish + roti/rice)","Cook: breakfast and lunch"],
-["7:15–7:45","Shower, get ready","Same"],
-["7:45","Nothing to eat yet: carry the oats jar","Breakfast"],
-["8:30–9:15","Ride to office","Me-time (optional side projects) until 10:15"],
-["9:15–10:15","Oats jar at your desk, around 9:15–9:30","—"],
-["10:15–3:00","Work · 10:30 coffee · 11:30 fruit · 1:00 lunch · 1:30 sun walk (15 min)","Same"],
-["3:00–3:45","Ride home","Wrap up"],
+const TT=[["Wake up","6:15 · water","7:15 · water, soaked walnuts and flax"],
+["Morning move","6:30–7:15 brisk walk","Gym 7:45–9:00, empty stomach (Sat: lake run instead)"],
+["Cook, 7:00–8:00","Lunch box only (one dish + roti/rice)","Lunch, plus breakfast batter or chopped veg"],
+["Get ready","7:15–8:15","9:10–9:40, after the gym"],
+["Breakfast","Oats jar at your desk, ~9:15–9:30","~9:45 with whey, during standup (Wed/Fri)"],
+["Commute","8:30–9:15 in, 3:00–3:45 back","—"],
+["Coffee","~10:30","~11:00"],
+["Fruit","~11:30","~12:00, after morning meetings"],
+["Lunch","1:00, then 15-min sun walk","1:30, then 15-min sun walk"],
 ["3:45–4:20","Family call, downtime","Same"],
-["4:30–5:25","Gym, 1 km away (walk there for extra steps)","Same"],
-["5:30","Whey with 200 ml milk","Same"],
-["6:00–9:00","Meeting window · cook comes 6:30–7:15","Same"],
-["7:30","Dinner (or in a meeting gap, 6:45–8:00)","Same"],
+["Evening","Mon: gym 4:30–5:45 · Tue: rest, whey ~5:30 · Thu: badminton","Free until meetings"],
+["Whey","After gym or badminton, ~5:45","Already had it with breakfast"],
+["6:00–9:00","Meeting window · cook 6:30–7:15 · dinner 7:30","Same"],
 ["After dinner","15-min walk, on a call with your girlfriend","Same"],
 ["9:00–10:15","Me-time, no laptop","Same"],
-["10:15","Screens off","Same"],
-["11:00","Asleep","Same"]];
-const WEEK=[["Mon","Legs A","Walk"],["Tue","Push A","Walk"],["Wed","Pull A","Walk"],["Thu","Legs B","Walk"],["Fri","Push B","Walk"],["Sat","Pull B","Run"],["Sun","Rest","Easy walk"]];
+["10:15 / 11:00","Screens off / asleep","Same"]];
+const WEEK=[["Mon","Upper A","Evening, 4:30–5:45"],["Tue","Rest","Morning walk only"],["Wed","Lower A","Morning, 7:45–9:00"],["Thu","Badminton","Evening"],["Fri","Upper B","Morning, 7:45–9:00"],["Sat","Lake run","Morning"],["Sun","Lower B","Morning, 7:45–9:00"]];
 const WO={
-"Push A":[["Bench press","3 × 6–8","2 min"],["Overhead press","3 × 8–10","2 min"],["Incline dumbbell press","3 × 10–12","90 s"],["Lateral raise","3 × 12–15","75 s"],["Triceps pushdown","3 × 10–15","75 s"]],
-"Push B":[["Incline barbell press","3 × 6–8","2 min"],["Seated dumbbell shoulder press","3 × 8–10","2 min"],["Machine or dumbbell chest press","3 × 10–12","90 s"],["Cable lateral raise","3 × 12–15","75 s"],["Dips or overhead triceps extension","3 × 8–12","75 s"]],
-"Pull A":[["Lat pulldown","3 × 8–10","2 min"],["Barbell row","3 × 6–8","2 min"],["Seated cable row","3 × 10–12","90 s"],["Face pull","3 × 12–15","75 s"],["Dumbbell curl","3 × 10–12","75 s"]],
-"Pull B":[["Pull-ups (assisted if needed)","3 × 6–10","2 min"],["One-arm dumbbell row","3 × 8–10","90 s"],["Close-grip pulldown","3 × 10–12","90 s"],["Rear-delt fly","3 × 12–15","75 s"],["Hammer curl","3 × 10–12","75 s"]],
-"Legs A":[["Back squat","3 × 6–8","2–3 min"],["Romanian deadlift","3 × 8–10","2 min"],["Lying leg curl","3 × 10–12","90 s"],["Standing calf raise","3 × 12–15","60 s"],["Plank","3 × 40 s","60 s"]],
-"Legs B":[["Leg press","3 × 10–12","2 min"],["Walking lunges","3 × 10 / leg","90 s"],["Leg extension","3 × 12–15","75 s"],["Seated leg curl","3 × 10–12","75 s"],["Hanging knee raise","3 × 10–15","60 s"]]};
+"Upper A (Mon)":[["Bench press","3 × 6–8","2 min"],["Barbell row","3 × 6–8","2 min"],["Overhead press","3 × 8–10","2 min"],["Lat pulldown","3 × 8–10","90 s"],["Lateral raise","3 × 12–15","60 s"],["Curl + triceps pushdown (back to back)","2 × 10–12","60 s"]],
+"Lower A (Wed)":[["Back squat","3 × 6–8","2–3 min"],["Romanian deadlift","3 × 8–10","2 min"],["Walking lunges","2 × 10 / leg","90 s"],["Lying leg curl","3 × 10–12","75 s"],["Standing calf raise","3 × 12–15","60 s"],["Plank","3 × 40 s","60 s"]],
+"Upper B (Fri)":[["Incline dumbbell press","3 × 8–10","2 min"],["Pull-ups (assisted if needed)","3 × 6–10","2 min"],["Seated dumbbell shoulder press","3 × 8–10","90 s"],["Seated cable row","3 × 10–12","90 s"],["Face pull","3 × 12–15","60 s"],["Hammer curl + overhead triceps extension","2 × 10–12","60 s"]],
+"Lower B (Sun)":[["Leg press","3 × 10–12","2 min"],["Trap-bar deadlift (light for 3 weeks)","3 × 5–6","2–3 min"],["Bulgarian split squat","2 × 8 / leg","90 s"],["Leg extension","2 × 12–15","60 s"],["Seated calf raise","3 × 12–15","60 s"],["Hanging knee raise","3 × 10–15","60 s"]]};
 const RUN=[["1","Run 1 min, walk 2 min × 10"],["2","Run 2 min, walk 2 min × 8"],["3","Run 3 min, walk 2 min × 6"],["4","Run 4 min, walk 1½ min × 5"],["5","Run 6 min, walk 1½ min × 4"],["6","Run 8 min, walk 1 min × 3"],["7","Run 12 min, walk 1 min, run 12 min"],["8","Run 25–30 min continuous (~4–5 km)"]];
 function routineView(){
- const tt=`<div class="tblwrap"><table><thead><tr><th>Time</th><th>Office days (Mon, Tue, Thu)</th><th>Home days</th></tr></thead><tbody>${TT.map(r=>`<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td>${r[2]==="Same"?'<span style="color:var(--muted)">Same</span>':r[2]}</td></tr>`).join("")}</tbody></table></div>`;
- const wk=`<div class="tblwrap"><table><thead><tr><th>Day</th><th>Gym, 4:30</th><th>Morning</th></tr></thead><tbody>${WEEK.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+ const tt=`<div class="tblwrap"><table><thead><tr><th></th><th>Office days (Mon, Tue, Thu)</th><th>Home days (Wed, Fri, Sat, Sun)</th></tr></thead><tbody>${TT.map(r=>`<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td>${r[2]==="Same"?'<span style="color:var(--muted)">Same</span>':r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+ const wk=`<div class="tblwrap"><table><thead><tr><th>Day</th><th>Session</th><th>When</th></tr></thead><tbody>${WEEK.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
  const wo=Object.entries(WO).map(([k,v])=>`<div class="box"><h3>${k}</h3><div class="tblwrap"><table><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Rest</th></tr></thead><tbody>${v.map(e=>`<tr><td>${e[0]}</td><td class="num">${e[1]}</td><td>${e[2]}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
  const run=`<div class="tblwrap"><table><thead><tr><th>Week</th><th>Saturday session (5-min walk warm-up first)</th></tr></thead><tbody>${RUN.map(r=>`<tr><td class="num">${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div><p class="sub">Pace: you should be able to talk in full sentences. If a week feels hard, repeat it.</p>`;
  return `<div class="sum"><h2>Daily timetable</h2><div class="box">${tt}</div>
- <h2>Weekly training</h2><div class="grid2"><div class="box"><h3>Push · Pull · Legs, 6 days</h3>${wk}</div>
+ <h2>Weekly training</h2><div class="grid2"><div class="box"><h3>Upper / lower, 4 gym days + badminton + run</h3>${wk}</div>
  <div class="box"><h3>How every session runs</h3><ul class="steps" style="padding-left:18px;margin:0;display:grid;gap:4px">
  <li>5 min warm-up: light cardio, then 1–2 light sets of the first lift.</li>
- <li>Lift for 40–45 min, as listed below.</li><li>Finish with 10 min incline walking.</li>
+ <li>Lift for 45–55 min, as listed below. Each muscle gets trained twice a week.</li><li>Finish with 10 min incline walking.</li>
  <li>Hit the top of the rep range on every set? Add 2.5 kg next time.</li>
- <li><b>Weeks 1–2:</b> only Mon, Tue, Wed and Fri, with 2 sets per exercise. All 6 days with 3 sets from week 3.</li>
- <li>Missed a day? Do the next session in order the following day. Never double up.</li>
+ <li><b>Weeks 1–2:</b> 2 sets per exercise. 3 sets from week 3.</li>
+ <li>Missed a gym day? Do that session on Tuesday. Never two sessions in one day.</li><li>Badminton counts as cardio, so no incline walk on Thursday.</li>
  <li>Keep 2 reps in reserve on every set for the first 3 weeks.</li></ul></div></div>
  <h2>Workouts</h2><div class="grid2">${wo}</div>
  <h2>Saturday run: 8-week build-up</h2><div class="box">${run}</div>
@@ -479,8 +482,8 @@ function routineView(){
  <li>3:45–4:20 is for family, before the gym, so it never gets skipped.</li>
  <li>9:00–10:15 pm is yours. No laptop, even if a meeting ran late.</li>
  <li>9:45–10:15: phone down, to wind off YouTube before bed.</li>
- <li>Saturday and Sunday afternoons are fully free.</li>
- <li>Side projects and DSA only in the home-day morning slot, and only if you feel like it.</li></ul></div></div>`;
+ <li>Saturday and Sunday afternoons are fully free. Saturday is the lake day, Sunday is gym.</li>
+ <li>Home-day mornings now go to the gym, so side projects move to free evenings or weekend afternoons.</li></ul></div></div>`;
 }
 /* ---------- rendering ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -497,7 +500,7 @@ function dishHTML(d){
 function dayHead(d){return `<div class="dayhead"><h2>${esc(t(d.n))}</h2><span class="pill ${d.cook?"":"self"}">${esc(t(d.office?TXT.officeDay:d.cook?TXT.cookDay:TXT.selfDay))}</span></div>`}
 function dayView(d){
   return dayHead(d)+`<div class="meals" role="tablist">${MEALS.map(([k,n])=>`<button role="tab" aria-selected="${state.meal===k}" data-meal="${k}">${esc(t(n))}</button>`).join("")}</div>
-  <p class="mealtime">${esc(t(d.office&&state.meal==="B"?L("Office day: no cooking. Oats jar made the night before, eaten at your desk ~9:15","Office ka din: kuch nahi banana. Oats jar raat ko bana, office mein ~9:15 khao","ऑफिस का दिन: कुछ नहीं बनाना। ओट्स जार रात को बना, ऑफिस में ~9:15 खाएं","ಕಚೇರಿ ದಿನ: ಅಡುಗೆ ಬೇಡ. ಹಿಂದಿನ ರಾತ್ರಿಯ ಓಟ್ಸ್ ಜಾರ್, ಕಚೇರಿಯಲ್ಲಿ ~9:15"):MEALS.find(m=>m[0]===state.meal)[2]))}</p><div class="dishes">${d[state.meal].map(dishHTML).join("")}</div>`;
+  <p class="mealtime">${esc(t(mealLabel(d,state.meal,MEALS.find(m=>m[0]===state.meal)[2])))}</p><div class="dishes">${d[state.meal].map(dishHTML).join("")}</div>`;
 }
 function dailyView(){return `<div class="dayhead"><h2>${esc(t(TXT.dailyH))}</h2></div><div class="dishes" style="margin-top:14px">${DAILY.map(dishHTML).join("")}</div>`}
 function summaryView(){
@@ -510,7 +513,7 @@ function summaryView(){
   <div class="box"><h3>${esc(t(TXT.rules))}</h3><ul class="steps" style="padding-left:18px;margin:0;display:grid;gap:4px">${RULES.map(p=>`<li>${esc(t(p))}</li>`).join("")}</ul></div></div></div></div>`;
 }
 function allView(){
-  return `<div class="printall">${DAYS.map(d=>`<section class="dayblock">${dayHead(d)}${MEALS.map(([k,n,tm])=>`<div class="mealblock"><h4>${esc(t(n))} · <span style="font-weight:400;font-size:14px;color:var(--muted)">${esc(t(d.office&&k==="B"?L("Office day: no cooking. Oats jar made the night before, eaten at your desk ~9:15","Office ka din: kuch nahi banana. Oats jar raat ko bana, office mein ~9:15 khao","ऑफिस का दिन: कुछ नहीं बनाना। ओट्स जार रात को बना, ऑफिस में ~9:15 खाएं","ಕಚೇರಿ ದಿನ: ಅಡುಗೆ ಬೇಡ. ಹಿಂದಿನ ರಾತ್ರಿಯ ಓಟ್ಸ್ ಜಾರ್, ಕಚೇರಿಯಲ್ಲಿ ~9:15"):tm))}</span></h4><div class="dishes">${d[k].map(dishHTML).join("")}</div></div>`).join("")}</section>`).join("")}
+  return `<div class="printall">${DAYS.map(d=>`<section class="dayblock">${dayHead(d)}${MEALS.map(([k,n,tm])=>`<div class="mealblock"><h4>${esc(t(n))} · <span style="font-weight:400;font-size:14px;color:var(--muted)">${esc(t(mealLabel(d,k,tm)))}</span></h4><div class="dishes">${d[k].map(dishHTML).join("")}</div></div>`).join("")}</section>`).join("")}
   <section class="dayblock">${dailyView()}</section><section class="dayblock">${summaryView()}</section>${lang==="en"?`<section class="dayblock">${routineView()}</section>`:""}<section class="dayblock">${shopView("sun")}</section><section class="dayblock">${shopView("wed")}</section></div>`;
 }
 function render(){
