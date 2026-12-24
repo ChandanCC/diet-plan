@@ -117,7 +117,7 @@ soya:L("Soya chunks (dry)","Soya chunks (sukhe)","सोया चंक्स (
 tofu:L("Tofu (firm)","Tofu","टोफू","ಟೋಫು"),veg:L("Mixed veg (beans, carrot, cabbage)","Mix sabzi (beans, gajar, patta gobhi)","मिक्स सब्ज़ी (बीन्स, गाजर, पत्ता गोभी)","ಮಿಶ್ರ ತರಕಾರಿ (ಬೀನ್ಸ್, ಕ್ಯಾರೆಟ್, ಎಲೆಕೋಸು)"),
 toor:L("Toor / mixed dal","Toor / mix dal","तूर / मिक्स दाल","ತೊಗರಿ / ಮಿಶ್ರ ಬೇಳೆ"),masala:L("Salt, chilli powder, garam masala","Namak, laal mirch, garam masala","नमक, लाल मिर्च, गरम मसाला","ಉಪ್ಪು, ಮೆಣಸಿನ ಪುಡಿ, ಗರಂ ಮಸಾಲಾ"),
 salt:L("Salt","Namak","नमक","ಉಪ್ಪು"),pepper:L("Black pepper","Kaali mirch","काली मिर्च","ಕಾಳುಮೆಣಸು"),ajwain:L("Ajwain","Ajwain","अजवाइन","ಓಂಕಾಳು"),
-water:L("Water","Paani","पानी","ನೀರು"),ghee:L("Ghee","Ghee","घी","ತುಪ್ಪ"),flax:L("Ground flaxseed","Pisi alsi","पिसी अलसी","ಅಗಸೆ ಬೀಜದ ಪುಡಿ"),walnut:L("Walnuts","Akhrot","अखरोट","ಅಕ್ರೋಟ್"),coffee:L("Filter coffee powder","Filter coffee powder","फ़िल्टर कॉफ़ी पाउडर","ಫಿಲ್ಟರ್ ಕಾಫಿ ಪುಡಿ"),jaggery:L("Jaggery","Gud","गुड़","ಬೆಲ್ಲ"),wholespice:L("Bay leaf + 2 cloves","Tej patta + 2 laung","तेज पत्ता + 2 लौंग","ಪಲಾವ್ ಎಲೆ + 2 ಲವಂಗ"),tbspcurd:L("Curd for marinade","Marinade ke liye dahi","मैरिनेड के लिए दही","ಮ್ಯಾರಿನೇಡ್‌ಗೆ ಮೊಸರು"),
+water:L("Water","Paani","पानी","ನೀರು"),ghee:L("Ghee","Ghee","घी","ತುಪ್ಪ"),flax:L("Ground flaxseed","Pisi alsi","पिसी अलसी","ಅಗಸೆ ಬೀಜದ ಪುಡಿ"),walnut:L("Walnuts","Akhrot","अखरोट","ಅಕ್ರೋಟ್"),coffee:L("Filter coffee powder","Filter coffee powder","फ़िल्टर कॉफ़ी पाउडर","ಫಿಲ್ಟರ್ ಕಾಫಿ ಪುಡಿ"),jaggery:L("Jaggery","Gud","गुड़","ಬೆಲ್ಲ"),protoats:L("Chocolate protein oats (Pintola or Alpino)","Chocolate protein oats (Pintola ya Alpino)","चॉकलेट प्रोटीन ओट्स (पिंटोला या अल्पिनो)","ಚಾಕೊಲೇಟ್ ಪ್ರೋಟೀನ್ ಓಟ್ಸ್ (ಪಿಂಟೋಲಾ ಅಥವಾ ಆಲ್ಪಿನೋ)"),chia:L("Chia seeds","Chia seeds","चिया बीज","ಚಿಯಾ ಬೀಜ"),pumpkin:L("Pumpkin seeds","Kaddu ke beej","कद्दू के बीज","ಕುಂಬಳಕಾಯಿ ಬೀಜ"),sunflower:L("Sunflower seeds","Surajmukhi ke beej","सूरजमुखी के बीज","ಸೂರ್ಯಕಾಂತಿ ಬೀಜ"),almond:L("Almonds","Badaam","बादाम","ಬಾದಾಮಿ"),raisin:L("Black raisins","Kaali kishmish","काली किशमिश","ಕಪ್ಪು ಒಣದ್ರಾಕ್ಷಿ"),wholespice:L("Bay leaf + 2 cloves","Tej patta + 2 laung","तेज पत्ता + 2 लौंग","ಪಲಾವ್ ಎಲೆ + 2 ಲವಂಗ"),tbspcurd:L("Curd for marinade","Marinade ke liye dahi","मैरिनेड के लिए दही","ಮ್ಯಾರಿನೇಡ್‌ಗೆ ಮೊಸರು"),
 };
 const U={half:L("½","½","½","½"),small:L("1 small","1 chhota","1 छोटा","1 ಸಣ್ಣ"),pinch:L("pinch","chutki","चुटकी","ಚಿಟಿಕೆ"),taste:L("to taste","swaad anusaar","स्वादानुसार","ರುಚಿಗೆ"),few:L("8–10","8–10","8–10","8–10"),scoop:L("1 scoop","1 scoop","1 स्कूप","1 ಸ್ಕೂಪ್")};
 const q=x=>x;
@@ -306,20 +306,25 @@ S.sevaiyan={name:L("Namkeen sevaiyan","Namkeen sevaiyan","नमकीन से
  ing:[["35 g",I.vermicelli],...UPMA_ING,["¾ cup",I.water]],
  steps:[L("Dry-roast vermicelli 2 min till light brown.","Sevaiyan bina tel 2 min halka bhuno.","सेवइयां बिना तेल 2 मिनट हल्का भूनें।","ಶಾವಿಗೆಯನ್ನು ಎಣ್ಣೆಯಿಲ್ಲದೆ 2 ನಿಮಿಷ ಹುರಿಯಿರಿ."),UPMA_TADKA,
   L("Add ¾ cup hot water and salt, boil, then add vermicelli. Cover, low flame 4–5 min till dry. Squeeze lemon.","¾ cup garam paani, namak, ubaal aane par sevaiyan. Dhak ke dheemi aanch 4–5 min. Nimbu.","¾ कप गरम पानी, नमक, उबाल आने पर सेवइयां। ढककर धीमी आंच 4–5 मिनट। नींबू।","¾ ಕಪ್ ಬಿಸಿ ನೀರು, ಉಪ್ಪು, ಕುದಿದಾಗ ಶಾವಿಗೆ. ಮುಚ್ಚಿ ಸಣ್ಣ ಉರಿ 4–5 ನಿಮಿಷ. ನಿಂಬೆ.")]};
+S.officeOats={name:L("Chocolate protein oats jar (take to office)","Chocolate protein oats jar (office le jao)","चॉकलेट प्रोटीन ओट्स जार (ऑफिस ले जाएं)","ಚಾಕೊಲೇಟ್ ಪ್ರೋಟೀನ್ ಓಟ್ಸ್ ಜಾರ್ (ಕಚೇರಿಗೆ)"),pro:"~28 g",
+ ing:[["60 g",I.protoats],["250 ml",I.milk],["1 tsp",I.chia],["1 tsp",I.pumpkin],["1 tsp",I.sunflower],["7",I.almond],["3 halves",I.walnut],["5–8",I.raisin]],
+ steps:[L("Night before, in a leakproof jar: oats, chia, pumpkin and sunflower seeds, raisins. Pour in the milk and stir well.","Ek raat pehle, leakproof jar mein: oats, chia, kaddu aur surajmukhi beej, kishmish. Doodh daal ke achhe se milao.","एक रात पहले, लीकप्रूफ जार में: ओट्स, चिया, कद्दू और सूरजमुखी के बीज, किशमिश। दूध डालकर अच्छे से मिलाएं।","ಹಿಂದಿನ ರಾತ್ರಿ, ಲೀಕ್‌ಪ್ರೂಫ್ ಜಾರ್‌ನಲ್ಲಿ: ಓಟ್ಸ್, ಚಿಯಾ, ಕುಂಬಳ ಮತ್ತು ಸೂರ್ಯಕಾಂತಿ ಬೀಜ, ಒಣದ್ರಾಕ್ಷಿ. ಹಾಲು ಹಾಕಿ ಚೆನ್ನಾಗಿ ಕಲಸಿ."),
+  L("Close and keep in the fridge overnight. Who makes it: you on Sunday night, the cook on Monday and Wednesday evening.","Band karke raat bhar fridge mein. Kaun banaye: Ravivaar raat aap, Somvaar aur Budhvaar shaam cook.","बंद करके रात भर फ्रिज में। कौन बनाए: रविवार रात आप, सोमवार और बुधवार शाम कुक।","ಮುಚ್ಚಿ ರಾತ್ರಿ ಫ್ರಿಜ್‌ನಲ್ಲಿ ಇಡಿ. ಯಾರು ಮಾಡುವುದು: ಭಾನುವಾರ ರಾತ್ರಿ ನೀವು, ಸೋಮವಾರ ಮತ್ತು ಬುಧವಾರ ಸಂಜೆ ಅಡುಗೆಯವರು."),
+  L("Morning: add chopped almonds and walnuts on top, close, carry. Eat at your desk around 9:15–9:30.","Subah: kate badaam aur akhrot upar daalo, band karo, saath le jao. Office mein 9:15–9:30 tak khao.","सुबह: कटे बादाम और अखरोट ऊपर डालें, बंद करें, साथ ले जाएं। ऑफिस में 9:15–9:30 तक खाएं।","ಬೆಳಿಗ್ಗೆ: ಕತ್ತರಿಸಿದ ಬಾದಾಮಿ, ಅಕ್ರೋಟ್ ಮೇಲೆ ಹಾಕಿ, ಮುಚ್ಚಿ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ. ಕಚೇರಿಯಲ್ಲಿ 9:15–9:30ಕ್ಕೆ ತಿನ್ನಿ.")]};
 const DAL=S.dal("toor",L("Dal","Dal","दाल","ಬೇಳೆ ಸಾರು"));
 const MOONGDAL=S.dal("moong",L("Moong dal","Moong dal","मूंग दाल","ಹೆಸರು ಬೇಳೆ ಸಾರು"));
 const MIXDAL=S.dal("toor",L("Mixed dal","Mix dal","मिक्स दाल","ಮಿಶ್ರ ಬೇಳೆ ಸಾರು"));
 
 /* ---------- week ---------- */
 const DAYS=[
- {id:"mon",n:L("Monday","Somvaar","सोमवार","ಸೋಮವಾರ"),s:L("Mon","Som","सोम","ಸೋಮ"),cook:true,
-  B:[S.spinachOmelette,S.daliya],L:[S.palakPaneer,DAL,S.roti(2),S.curd],D:[S.moongChillaDinner,S.mixveg]},
- {id:"tue",n:L("Tuesday","Mangalvaar","मंगलवार","ಮಂಗಳವಾರ"),s:L("Tue","Mangal","मंगल","ಮಂಗಳ"),cook:true,
-  B:[S.besanChilla,S.curd],L:[S.rice,S.rajma,S.boiled(2),S.salad,S.curd],D:[S.eggBhurji,S.sauteVeg,S.roti(1)]},
+ {id:"mon",n:L("Monday","Somvaar","सोमवार","ಸೋಮವಾರ"),s:L("Mon","Som","सोम","ಸೋಮ"),cook:true,office:true,
+  B:[S.officeOats],L:[S.palakPaneer,S.roti(2),S.curd],D:[S.moongChillaDinner,S.mixveg]},
+ {id:"tue",n:L("Tuesday","Mangalvaar","मंगलवार","ಮಂಗಳವಾರ"),s:L("Tue","Mangal","मंगल","ಮಂಗಳ"),cook:true,office:true,
+  B:[S.officeOats],L:[S.rajma,S.rice,S.salad,S.curd],D:[S.eggBhurji,S.sauteVeg,S.roti(1)]},
  {id:"wed",n:L("Wednesday","Budhvaar","बुधवार","ಬುಧವಾರ"),s:L("Wed","Budh","बुध","ಬುಧ"),cook:true,
   B:[S.eggBhurji,S.ragiDosa],L:[S.tawaChicken,DAL,S.roti(2),S.salad],D:[MOONGDAL,S.palak,S.roti(1)]},
- {id:"thu",n:L("Thursday","Guruvaar","गुरुवार","ಗುರುವಾರ"),s:L("Thu","Guru","गुरु","ಗುರು"),cook:true,
-  B:[S.poha,S.boiled(3)],L:[S.rice,S.chole,S.paneerSabzi,S.carrotBeet,S.curd],D:[S.eggCurry,S.palak,S.roti(1)]},
+ {id:"thu",n:L("Thursday","Guruvaar","गुरुवार","ಗುರುವಾರ"),s:L("Thu","Guru","गुरु","ಗುರು"),cook:true,office:true,
+  B:[S.officeOats],L:[S.chole,S.rice,S.carrotBeet,S.curd],D:[S.eggCurry,S.palak,S.roti(1)]},
  {id:"fri",n:L("Friday","Shukravaar","शुक्रवार","ಶುಕ್ರವಾರ"),s:L("Fri","Shukra","शुक्र","ಶುಕ್ರ"),cook:true,
   B:[S.moongChilla,S.boiled(2)],L:[S.kalaChana,S.soyaCurry(L("Soya sabzi","Soya sabzi","सोया सब्ज़ी","ಸೋಯಾ ಪಲ್ಯ")),S.roti(2),S.salad,S.curd],D:[MOONGDAL,S.palak,S.roti(1)]},
  {id:"sat",n:L("Saturday","Shanivaar","शनिवार","ಶನಿವಾರ"),s:L("Sat","Shani","शनि","ಶನಿ"),cook:true,
@@ -333,9 +338,9 @@ const MEALS=[["B",L("Breakfast","Nashta","नाश्ता","ಬೆಳಗಿ�
 
 /* ---------- daily fixed + summary ---------- */
 const DAILY=[
- {name:L("Morning: nuts + seeds","Subah: dry fruits + seeds","सुबह: मेवे + बीज","ಬೆಳಿಗ್ಗೆ: ಒಣಹಣ್ಣು + ಬೀಜ"),pro:"~6 g",
+ {name:L("Morning, home days: walnuts + flax (office days: already in the oats jar)","Subah, ghar wale din: akhrot + alsi (office ke din: oats jar mein hai)","सुबह, घर वाले दिन: अखरोट + अलसी (ऑफिस के दिन: ओट्स जार में है)","ಬೆಳಿಗ್ಗೆ, ಮನೆಯ ದಿನ: ಅಕ್ರೋಟ್ + ಅಗಸೆ (ಕಚೇರಿ ದಿನ: ಓಟ್ಸ್ ಜಾರ್‌ನಲ್ಲಿದೆ)"),pro:"~6 g",
   ing:[["15 g",L("Walnuts (4–5 halves), soaked overnight","Akhrot (4–5), raat bhar bhige","अखरोट (4–5), रात भर भीगे","ಅಕ್ರೋಟ್ (4–5), ರಾತ್ರಿ ನೆನೆಸಿದ")],["10 g",I.flax]],
-  steps:[L("Eat the soaked nuts on waking. Add seeds to breakfast.","Bhige badaam uthte hi khao. Seeds nashte mein.","भीगे बादाम उठते ही खाएं। बीज नाश्ते में।","ನೆನೆಸಿದ ಬಾದಾಮಿ ಎದ್ದ ತಕ್ಷಣ ತಿನ್ನಿ. ಬೀಜ ತಿಂಡಿಗೆ.")]},
+  steps:[L("Eat the soaked walnuts on waking. Add flax to breakfast.","Bhige akhrot uthte hi khao. Alsi nashte mein.","भीगे अखरोट उठते ही खाएं। अलसी नाश्ते में।","ನೆನೆಸಿದ ಅಕ್ರೋಟ್ ಎದ್ದ ತಕ್ಷಣ ತಿನ್ನಿ. ಅಗಸೆ ತಿಂಡಿಗೆ.")]},
  {name:L("10:30 am: filter coffee","10:30 baje: filter coffee","10:30 बजे: फ़िल्टर कॉफ़ी","10:30: ಫಿಲ್ಟರ್ ಕಾಫಿ"),pro:"~8 g",
   ing:[["250 ml",I.milk],["2 tsp",I.coffee],["1 tsp",I.jaggery]],
   steps:[L("Brew the decoction, add to hot milk, stir in jaggery.","Decoction banao, garam doodh mein milao, gud daalo.","डिकॉक्शन बनाएं, गरम दूध में मिलाएं, गुड़ डालें।","ಡಿಕಾಕ್ಷನ್ ಮಾಡಿ, ಬಿಸಿ ಹಾಲಿಗೆ ಸೇರಿಸಿ, ಬೆಲ್ಲ ಹಾಕಿ."),
@@ -348,16 +353,16 @@ const DAILY=[
   steps:[L("Shake whey in cold milk. No banana or fruit with it.","Whey thande doodh mein shake karo. Saath mein kela ya phal nahi.","व्हे ठंडे दूध में शेक करें। साथ में केला या फल नहीं।","ವೇ ತಣ್ಣನೆ ಹಾಲಿನಲ್ಲಿ ಶೇಕ್ ಮಾಡಿ. ಜೊತೆಗೆ ಬಾಳೆಹಣ್ಣು ಅಥವಾ ಹಣ್ಣು ಬೇಡ.")]},
 ];
 const GROCERY=[
- [I.egg,L("28 eggs","28 ande","28 अंडे","28 ಮೊಟ್ಟೆ")],[I.paneer,"350 g"],[I.chicken,"300 g"],
- [I.soya,"50 g"],[I.rajma,"50 g"],[I.kabuli,"50 g"],[I.kalachana,"50 g"],[I.moong,"200 g"],[I.toor,"120 g"],[I.besan,"40 g"],
- [I.rice,"240 g"],[I.atta,"330 g"],[I.ragi,"40 g"],[I.poha,"50 g"],[I.daliya,"35 g"],[I.vermicelli,"70 g"],
- [I.palak,"850 g"],[I.veg,"~750 g"],[I.curd,"~1.1 kg"],[I.milk,"3.15 L"],[I.whey,L("7 scoops","7 scoop","7 स्कूप","7 ಸ್ಕೂಪ್")],[I.ghee,"~40 g"],
+ [I.egg,L("18 eggs","18 ande","18 अंडे","18 ಮೊಟ್ಟೆ")],[I.paneer,"200 g"],[I.chicken,"300 g"],
+ [I.soya,"50 g"],[I.rajma,"50 g"],[I.kabuli,"50 g"],[I.kalachana,"50 g"],[I.moong,"200 g"],[I.toor,"80 g"],
+ [I.rice,"240 g"],[I.atta,"330 g"],[I.ragi,"40 g"],[I.vermicelli,"70 g"],[I.protoats,"180 g"],
+ [I.palak,"850 g"],[I.veg,"~750 g"],[I.curd,"~1 kg"],[I.milk,"3.9 L"],[I.whey,L("7 scoops","7 scoop","7 स्कूप","7 ಸ್ಕೂಪ್")],[I.ghee,"~40 g"],
  [L("Fruit (orange / guava / amla)","Phal (santra / amrood / amla)","फल (संतरा / अमरूद / आंवला)","ಹಣ್ಣು (ಕಿತ್ತಳೆ / ಸೀಬೆ / ನೆಲ್ಲಿ)"),"7"],
- [I.walnut,"~105 g"],[I.flax,"~70 g"],[I.coffee,"~100 g"],[I.jaggery,"~35 g"],
+ [I.walnut,"~80 g"],[I.flax,"~40 g"],[I.almond,"~25 g (21)"],[I.raisin,"~15 g"],[I.chia,"~15 g"],[I.pumpkin,"~15 g"],[I.sunflower,"~15 g"],[I.coffee,"~100 g"],[I.jaggery,"~35 g"],
 ];
 const TXT={
  sub:L("Fat-loss week · mostly veg · Ayurveda-friendly · cook Mon–Sat, self-cook Sunday","Fat-loss hafta · zyada veg · Ayurveda ke hisaab se · cook Som–Shani, Ravivaar khud","फैट-लॉस हफ्ता · ज़्यादातर शाकाहारी · आयुर्वेद अनुकूल · कुक सोम–शनि, रविवार खुद","ಕೊಬ್ಬು ಇಳಿಕೆ ವಾರ · ಹೆಚ್ಚಾಗಿ ಸಸ್ಯಾಹಾರ · ಆಯುರ್ವೇದ ಸ್ನೇಹಿ · ಅಡುಗೆಯವರು ಸೋಮ–ಶನಿ, ಭಾನುವಾರ ಸ್ವಂತ"),
- cookDay:L("Cook day","Cook ka din","कुक का दिन","ಅಡುಗೆಯವರ ದಿನ"),selfDay:L("Self-cook · under 20 min","Khud banana · 20 min se kam","खुद बनाना · 20 मिनट से कम","ಸ್ವಂತ ಅಡುಗೆ · 20 ನಿಮಿಷದೊಳಗೆ"),
+ cookDay:L("Cook day","Cook ka din","कुक का दिन","ಅಡುಗೆಯವರ ದಿನ"),officeDay:L("Office · light morning","Office · halki subah","ऑफिस · हल्की सुबह","ಕಚೇರಿ · ಹಗುರ ಬೆಳಿಗ್ಗೆ"),selfDay:L("Self-cook · under 20 min","Khud banana · 20 min se kam","खुद बनाना · 20 मिनट से कम","ಸ್ವಂತ ಅಡುಗೆ · 20 ನಿಮಿಷದೊಳಗೆ"),
  daily:L("Daily","Roz","रोज़","ಪ್ರತಿದಿನ"),dailyS:L("fixed","fixed","तय","ನಿಗದಿ"),summary:L("Summary","Summary","सारांश","ಸಾರಾಂಶ"),summaryS:L("week","hafta","हफ्ता","ವಾರ"),
  all:L("All days","Saare din","सभी दिन","ಎಲ್ಲಾ ದಿನ"),allS:L("print","print","प्रिंट","ಮುದ್ರಣ"),
  ing:L("Raw quantity","Kachcha maatra","कच्ची मात्रा","ಹಸಿ ಪ್ರಮಾಣ"),steps:L("How to cook","Kaise banayein","कैसे बनाएं","ಮಾಡುವ ವಿಧಾನ"),
@@ -371,7 +376,9 @@ const TXT={
  rules:L("Kitchen rules","Kitchen ke niyam","रसोई के नियम","ಅಡುಗೆಮನೆ ನಿಯಮ"),
  weekGlance:L("Week at a glance","Hafta ek nazar mein","हफ्ता एक नज़र में","ವಾರ ಒಂದು ನೋಟದಲ್ಲಿ"),
 };
-const PREP=[L("Cook timings: morning 7:00–8:00 (breakfast, lunch, lunch box on Mon/Tue/Thu) and evening 6:30–7:15 (dinner, made fresh). No cook on Sunday.","Cook ka time: subah 7:00–8:00 (nashta, lunch, Som/Mangal/Guru ko lunch box) aur shaam 6:30–7:15 (dinner, taaza). Ravivaar cook nahi.","कुक का समय: सुबह 7:00–8:00 (नाश्ता, लंच, सोम/मंगल/गुरु को लंच बॉक्स) और शाम 6:30–7:15 (डिनर, ताज़ा)। रविवार कुक नहीं।","ಅಡುಗೆಯವರ ಸಮಯ: ಬೆಳಿಗ್ಗೆ 7:00–8:00 (ತಿಂಡಿ, ಊಟ, ಸೋಮ/ಮಂಗಳ/ಗುರು ಊಟದ ಡಬ್ಬಿ) ಮತ್ತು ಸಂಜೆ 6:30–7:15 (ರಾತ್ರಿ ಊಟ, ತಾಜಾ). ಭಾನುವಾರ ಇಲ್ಲ."),
+const PREP=[L("Office days (Mon, Tue, Thu): keep the morning light. One dish + roti or rice + curd/salad in the lunch box. No breakfast to cook: the oats jar is made the night before.","Office ke din (Som, Mangal, Guru): subah halka rakho. Lunch box mein ek dish + roti ya chawal + dahi/salad. Nashta nahi banana: oats jar raat ko ban jata hai.","ऑफिस के दिन (सोम, मंगल, गुरु): सुबह हल्का रखें। लंच बॉक्स में एक डिश + रोटी या चावल + दही/सलाद। नाश्ता नहीं बनाना: ओट्स जार रात को बनता है।","ಕಚೇರಿ ದಿನ (ಸೋಮ, ಮಂಗಳ, ಗುರು): ಬೆಳಿಗ್ಗೆ ಹಗುರ. ಊಟದ ಡಬ್ಬಿಯಲ್ಲಿ ಒಂದು ಪದಾರ್ಥ + ರೊಟ್ಟಿ ಅಥವಾ ಅನ್ನ + ಮೊಸರು/ಸಲಾಡ್. ತಿಂಡಿ ಬೇಡ: ಓಟ್ಸ್ ಜಾರ್ ಹಿಂದಿನ ರಾತ್ರಿ ಸಿದ್ಧ."),
+ L("Oats jar: you make it on Sunday night (for Monday); the cook makes it on Monday and Wednesday evening (for Tuesday and Thursday).","Oats jar: Ravivaar raat aap banao (Somvaar ke liye); Somvaar aur Budhvaar shaam cook banaye (Mangal aur Guru ke liye).","ओट्स जार: रविवार रात आप बनाएं (सोमवार के लिए); सोमवार और बुधवार शाम कुक बनाए (मंगल और गुरु के लिए)।","ಓಟ್ಸ್ ಜಾರ್: ಭಾನುವಾರ ರಾತ್ರಿ ನೀವು (ಸೋಮವಾರಕ್ಕೆ); ಸೋಮ ಮತ್ತು ಬುಧ ಸಂಜೆ ಅಡುಗೆಯವರು (ಮಂಗಳ, ಗುರುವಾರಕ್ಕೆ)."),
+ L("Cook timings: morning 7:00–8:00 (breakfast, lunch, lunch box on Mon/Tue/Thu) and evening 6:30–7:15 (dinner, made fresh). No cook on Sunday.","Cook ka time: subah 7:00–8:00 (nashta, lunch, Som/Mangal/Guru ko lunch box) aur shaam 6:30–7:15 (dinner, taaza). Ravivaar cook nahi.","कुक का समय: सुबह 7:00–8:00 (नाश्ता, लंच, सोम/मंगल/गुरु को लंच बॉक्स) और शाम 6:30–7:15 (डिनर, ताज़ा)। रविवार कुक नहीं।","ಅಡುಗೆಯವರ ಸಮಯ: ಬೆಳಿಗ್ಗೆ 7:00–8:00 (ತಿಂಡಿ, ಊಟ, ಸೋಮ/ಮಂಗಳ/ಗುರು ಊಟದ ಡಬ್ಬಿ) ಮತ್ತು ಸಂಜೆ 6:30–7:15 (ರಾತ್ರಿ ಊಟ, ತಾಜಾ). ಭಾನುವಾರ ಇಲ್ಲ."),
  L("Buy fresh items twice a week (Sunday and Wednesday). Paneer keeps 4–5 days in water in the fridge.","Taaza saaman hafte mein 2 baar (Ravi aur Budh). Paneer paani mein fridge mein 4–5 din.","ताज़ा सामान हफ्ते में 2 बार (रवि और बुध)। पनीर पानी में फ्रिज में 4–5 दिन।","ತಾಜಾ ವಸ್ತು ವಾರಕ್ಕೆ 2 ಬಾರಿ (ಭಾನು, ಬುಧ). ಪನೀರ್ ನೀರಿನಲ್ಲಿ ಫ್ರಿಜ್‌ನಲ್ಲಿ 4–5 ದಿನ."),
  L("Chicken: order fresh on Wednesday and Saturday morning. Marinate the same day, never freeze.","Chicken: Budh aur Shani subah taaza mangao. Usi din marinate, freeze nahi.","चिकन: बुध और शनि सुबह ताज़ा मंगाएं। उसी दिन मैरिनेट, फ्रीज़ नहीं।","ಚಿಕನ್: ಬುಧ ಮತ್ತು ಶನಿ ಬೆಳಿಗ್ಗೆ ತಾಜಾ ತರಿಸಿ. ಅದೇ ದಿನ ಮ್ಯಾರಿನೇಟ್, ಫ್ರೀಜ್ ಬೇಡ."),
  L("Every night: soak 4–5 walnut halves for the morning.","Har raat: subah ke liye 4–5 akhrot bhigo do.","हर रात: सुबह के लिए 4–5 अखरोट भिगोएं।","ಪ್ರತಿ ರಾತ್ರಿ: ಬೆಳಿಗ್ಗೆಗೆ 4–5 ಅಕ್ರೋಟ್ ನೆನೆಸಿ."),
@@ -399,23 +406,23 @@ const SHOP={
  sun:{title:L("Sunday shopping","Ravivaar ki shopping","रविवार की खरीदारी","ಭಾನುವಾರದ ಖರೀದಿ"),tab:L("Sun list","Ravi list","रवि सूची","ಭಾನು ಪಟ್ಟಿ"),
   sub:L("Fresh items for Monday to Wednesday, plus a pantry check","Somvaar se Budhvaar ka taaza saaman, aur pantry check","सोमवार से बुधवार का ताज़ा सामान, और पेंट्री जांच","ಸೋಮವಾರದಿಂದ ಬುಧವಾರದ ತಾಜಾ ವಸ್ತು, ಮತ್ತು ಪ್ಯಾಂಟ್ರಿ ಪರಿಶೀಲನೆ"),
   groups:[
-   {h:L("Fresh","Taaza","ताज़ा","ತಾಜಾ"),items:[[I.egg,"13"],[I.paneer,"150 g"],
-    [I.curd,"500 g"],[I.milk,"1.35 L"],[I.palak,"450 g"],[I.veg,"350 g"],[I.cucumber,"200 g"],[I.tomato,"6 (~450 g)"],[I.capsicum,"1"],[I.lemon,"3"],
+   {h:L("Fresh","Taaza","ताज़ा","ತಾಜಾ"),items:[[I.egg,"6"],[I.paneer,"100 g"],
+    [I.curd,"500 g"],[I.milk,"1.85 L"],[I.palak,"450 g"],[I.veg,"350 g"],[I.cucumber,"200 g"],[I.tomato,"6 (~450 g)"],[I.capsicum,"1"],[I.lemon,"3"],
     [I.chilli,"50 g"],[I.coriander,L("1 bunch","1 gaddi","1 गड्डी","1 ಕಟ್ಟು")],[I.ginger,"50 g"],[I.garlic,L("1 bulb","1 gaanth","1 गांठ","1 ಗಡ್ಡೆ")],[X.fruit,"3"]]},
    {h:L("Pantry: check stock, top up what's low","Pantry: stock dekho, jo kam ho wo lo","पेंट्री: स्टॉक देखें, जो कम हो वो लें","ಪ್ಯಾಂಟ್ರಿ: ಸ್ಟಾಕ್ ನೋಡಿ, ಕಡಿಮೆ ಇದ್ದದ್ದು ತನ್ನಿ"),note:L("weekly use","hafte ki khapat","हफ्ते की खपत","ವಾರದ ಬಳಕೆ"),items:[
-    [I.onion,"1.5 kg"],[I.atta,"330 g"],[I.rice,"240 g"],[I.moong,"200 g"],[I.toor,"120 g"],[I.rajma,"50 g"],[I.kabuli,"50 g"],[I.kalachana,"50 g"],[I.besan,"40 g"],[I.ragi,"40 g"],
-    [I.poha,"50 g"],[I.daliya,"35 g"],[I.vermicelli,"70 g"],[I.soya,"50 g"],[I.cholemasala,"—"],[X.frozenPeas,"150 g"],[I.peanut,"15 g"],[I.walnut,"105 g"],[I.flax,"70 g"],[I.coffee,"~100 g"],[I.jaggery,"~35 g"],
+    [I.onion,"1.5 kg"],[I.atta,"330 g"],[I.rice,"240 g"],[I.moong,"200 g"],[I.toor,"80 g"],[I.rajma,"50 g"],[I.kabuli,"50 g"],[I.kalachana,"50 g"],[I.ragi,"40 g"],
+    [I.vermicelli,"70 g"],[I.protoats,L("180 g (a 400 g pack lasts ~2 weeks)","180 g (400 g pack ~2 hafte)","180 ग्राम (400 ग्राम पैक ~2 हफ्ते)","180 ಗ್ರಾಂ (400 ಗ್ರಾಂ ಪ್ಯಾಕ್ ~2 ವಾರ)")],[I.almond,"25 g"],[I.raisin,"15 g"],[I.chia,"15 g"],[I.pumpkin,"15 g"],[I.sunflower,"15 g"],[I.soya,"50 g"],[I.cholemasala,"—"],[X.frozenPeas,"150 g"],[I.walnut,"80 g"],[I.flax,"40 g"],[I.coffee,"~100 g"],[I.jaggery,"~35 g"],
     [I.whey,L("7 scoops","7 scoop","7 स्कूप","7 ಸ್ಕೂಪ್")],[I.ghee,"~40 g"],[I.gg,L("1 small jar","1 chhota jar","1 छोटा जार","1 ಸಣ್ಣ ಜಾರ್")],[I.oil,"~120 ml"],[I.wholespice,"—"],[X.spices,"—"]]}]},
  wed:{title:L("Wednesday shopping","Budhvaar ki shopping","बुधवार की खरीदारी","ಬುಧವಾರದ ಖರೀದಿ"),tab:L("Wed list","Budh list","बुध सूची","ಬುಧ ಪಟ್ಟಿ"),
   sub:L("Fresh items for Thursday to Sunday, plus Wednesday's chicken","Guruvaar se Ravivaar ka taaza saaman, aur Budhvaar ka chicken","गुरुवार से रविवार का ताज़ा सामान, और बुधवार का चिकन","ಗುರುವಾರದಿಂದ ಭಾನುವಾರದ ತಾಜಾ ವಸ್ತು, ಮತ್ತು ಬುಧವಾರದ ಚಿಕನ್"),
   groups:[
-   {h:L("Fresh","Taaza","ताज़ा","ತಾಜಾ"),items:[[I.chicken,L("150 g (Wednesday, cook the same day)","150 g (Budhvaar, usi din banao)","150 ग्राम (बुधवार, उसी दिन बनाएं)","150 ಗ್ರಾಂ (ಬುಧವಾರ, ಅದೇ ದಿನ ಬೇಯಿಸಿ)")],[I.egg,"15"],[I.paneer,"200 g"],
-    [I.curd,"500 g"],[I.milk,"1.8 L"],[I.palak,"400 g"],[I.veg,"400 g"],[I.cucumber,"250 g"],[I.tomato,"8 (~600 g)"],[I.capsicum,"2"],[I.carrot,"1"],[I.beet,L("1 small","1 chhota","1 छोटा","1 ಸಣ್ಣ")],
+   {h:L("Fresh","Taaza","ताज़ा","ತಾಜಾ"),items:[[I.chicken,L("150 g (Wednesday, cook the same day)","150 g (Budhvaar, usi din banao)","150 ग्राम (बुधवार, उसी दिन बनाएं)","150 ಗ್ರಾಂ (ಬುಧವಾರ, ಅದೇ ದಿನ ಬೇಯಿಸಿ)")],[I.egg,"12"],[I.paneer,"100 g"],
+    [I.curd,"500 g"],[I.milk,"2.05 L"],[I.palak,"400 g"],[I.veg,"400 g"],[I.cucumber,"250 g"],[I.tomato,"8 (~600 g)"],[I.capsicum,"2"],[I.carrot,"1"],[I.beet,L("1 small","1 chhota","1 छोटा","1 ಸಣ್ಣ")],
     [I.lemon,"3"],[I.curryleaf,L("1 bunch","1 gaddi","1 गड्डी","1 ಕಟ್ಟು")],[X.fruit,"4"]]},
    {h:L("Saturday morning","Shanivaar subah","शनिवार सुबह","ಶನಿವಾರ ಬೆಳಿಗ್ಗೆ"),items:[[I.chicken,L("150 g (cook the same day)","150 g (usi din banao)","150 ग्राम (उसी दिन बनाएं)","150 ಗ್ರಾಂ (ಅದೇ ದಿನ ಬೇಯಿಸಿ)")]]}]},
 };
 const SHOPNOTES=[L("Eggs keep 2–3 weeks in the fridge, so a 30-egg tray once every 10 days also works.","Ande fridge mein 2–3 hafte chalte hain, 10 din mein ek 30-ande ki tray bhi chalegi.","अंडे फ्रिज में 2–3 हफ्ते चलते हैं, 10 दिन में एक 30 अंडे की ट्रे भी चलेगी।","ಮೊಟ್ಟೆ ಫ್ರಿಜ್‌ನಲ್ಲಿ 2–3 ವಾರ ಇರುತ್ತದೆ, 10 ದಿನಕ್ಕೊಮ್ಮೆ 30 ಮೊಟ್ಟೆ ಟ್ರೇ ಕೂಡ ಸಾಕು."),
- L("Low-fat milk: 450 ml a day (250 ml coffee + 200 ml whey). Buy 500 ml packs, one a day.","Low-fat doodh: roz 450 ml (250 coffee + 200 whey). Roz ek 500 ml pack.","लो-फैट दूध: रोज़ 450 ml (250 कॉफ़ी + 200 व्हे)। रोज़ एक 500 ml पैक।","ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಹಾಲು: ದಿನಕ್ಕೆ 450 ml (250 ಕಾಫಿ + 200 ವೇ). ದಿನಕ್ಕೊಂದು 500 ml ಪ್ಯಾಕ್."),
+ L("Low-fat milk: 450 ml a day (250 ml coffee + 200 ml whey), plus 250 ml for each oats jar on Sunday, Monday and Wednesday nights.","Low-fat doodh: roz 450 ml (250 coffee + 200 whey), aur Ravi, Som, Budh raat oats jar ke liye 250 ml extra.","लो-फैट दूध: रोज़ 450 ml (250 कॉफ़ी + 200 व्हे), और रवि, सोम, बुध रात ओट्स जार के लिए 250 ml अतिरिक्त।","ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಹಾಲು: ದಿನಕ್ಕೆ 450 ml (250 ಕಾಫಿ + 200 ವೇ), ಜೊತೆಗೆ ಭಾನು, ಸೋಮ, ಬುಧ ರಾತ್ರಿ ಓಟ್ಸ್ ಜಾರ್‌ಗೆ 250 ml."),
  L("Dry pantry items last weeks. Buy the smallest pack and refill only when it runs low.","Sukha saaman hafton chalta hai. Chhota pack lo, khatam hone par hi bharo.","सूखा सामान हफ्तों चलता है। छोटा पैक लें, खत्म होने पर ही भरें।","ಒಣ ವಸ್ತು ವಾರಗಟ್ಟಲೆ ಇರುತ್ತದೆ. ಸಣ್ಣ ಪ್ಯಾಕ್ ತನ್ನಿ, ಮುಗಿದಾಗ ಮಾತ್ರ ತುಂಬಿಸಿ.")];
 let ticks={};try{ticks=JSON.parse(localStorage.getItem("kp-ticks")||"{}")}catch(e){}
 function shopView(k){const sh=SHOP[k];
@@ -426,11 +433,11 @@ function shopView(k){const sh=SHOP[k];
 /* ---------- routine (English) ---------- */
 const TT=[["6:15","Wake up · water · soaked walnuts and flax","Same"],
 ["6:30–7:15","Brisk walk, ~5,000 steps (Sat: run · Sun: easy walk)","Same"],
-["7:00–8:00","Cook: breakfast, lunch, lunch box","Cook: breakfast and lunch"],
+["7:00–8:00","Cook: lunch box only (one dish + roti/rice)","Cook: breakfast and lunch"],
 ["7:15–7:45","Shower, get ready","Same"],
-["7:45","Breakfast","Same"],
+["7:45","Nothing to eat yet: carry the oats jar","Breakfast"],
 ["8:30–9:15","Ride to office","Me-time (optional side projects) until 10:15"],
-["9:15–10:15","Buffer at the desk","—"],
+["9:15–10:15","Oats jar at your desk, around 9:15–9:30","—"],
 ["10:15–3:00","Work · 10:30 coffee · 11:30 fruit · 1:00 lunch · 1:30 sun walk (15 min)","Same"],
 ["3:00–3:45","Ride home","Wrap up"],
 ["3:45–4:20","Family call, downtime","Same"],
@@ -486,23 +493,23 @@ function dishHTML(d){
   return `<article class="dish"><h3>${esc(t(d.name))}${d.pro?`<span class="pro">${esc(d.pro)} ${esc(t(TXT.protein))}</span>`:""}</h3>${ing}
   <div><div class="lbl">${esc(t(TXT.steps))}</div><ol class="steps">${d.steps.map(s=>`<li>${esc(t(s))}</li>`).join("")}</ol></div></article>`;
 }
-function dayHead(d){return `<div class="dayhead"><h2>${esc(t(d.n))}</h2><span class="pill ${d.cook?"":"self"}">${esc(t(d.cook?TXT.cookDay:TXT.selfDay))}</span></div>`}
+function dayHead(d){return `<div class="dayhead"><h2>${esc(t(d.n))}</h2><span class="pill ${d.cook?"":"self"}">${esc(t(d.office?TXT.officeDay:d.cook?TXT.cookDay:TXT.selfDay))}</span></div>`}
 function dayView(d){
   return dayHead(d)+`<div class="meals" role="tablist">${MEALS.map(([k,n])=>`<button role="tab" aria-selected="${state.meal===k}" data-meal="${k}">${esc(t(n))}</button>`).join("")}</div>
-  <p class="mealtime">${esc(t(MEALS.find(m=>m[0]===state.meal)[2]))}</p><div class="dishes">${d[state.meal].map(dishHTML).join("")}</div>`;
+  <p class="mealtime">${esc(t(d.office&&state.meal==="B"?L("Office day: no cooking. Oats jar made the night before, eaten at your desk ~9:15","Office ka din: kuch nahi banana. Oats jar raat ko bana, office mein ~9:15 khao","ऑफिस का दिन: कुछ नहीं बनाना। ओट्स जार रात को बना, ऑफिस में ~9:15 खाएं","ಕಚೇರಿ ದಿನ: ಅಡುಗೆ ಬೇಡ. ಹಿಂದಿನ ರಾತ್ರಿಯ ಓಟ್ಸ್ ಜಾರ್, ಕಚೇರಿಯಲ್ಲಿ ~9:15"):MEALS.find(m=>m[0]===state.meal)[2]))}</p><div class="dishes">${d[state.meal].map(dishHTML).join("")}</div>`;
 }
 function dailyView(){return `<div class="dayhead"><h2>${esc(t(TXT.dailyH))}</h2></div><div class="dishes" style="margin-top:14px">${DAILY.map(dishHTML).join("")}</div>`}
 function summaryView(){
   const glance=`<div class="tblwrap"><table><thead><tr><th></th>${MEALS.map(m=>`<th>${esc(t(m[1]))}</th>`).join("")}</tr></thead><tbody>${DAYS.map(d=>`<tr><td><b>${esc(t(d.s))}</b></td>${MEALS.map(([k])=>`<td>${d[k].map(x=>esc(t(x.name))).join(", ")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   return `<div class="sum"><h2>${esc(t(TXT.targets))}</h2>
-  <div class="targets"><div class="t"><b>~2,100</b><span>${esc(t(TXT.kcal))}</span></div><div class="t"><b>130–145</b><span>${esc(t(TXT.pro))}</span></div><div class="t"><b>3</b><span>${esc(t(TXT.oil))}</span></div><div class="t"><b>30+</b><span>${esc(t(TXT.fib))}</span></div><div class="t"><b>10,000</b><span>${esc(t(TXT.steps10))}</span></div></div>
+  <div class="targets"><div class="t"><b>~2,100</b><span>${esc(t(TXT.kcal))}</span></div><div class="t"><b>115–130</b><span>${esc(t(TXT.pro))}</span></div><div class="t"><b>3</b><span>${esc(t(TXT.oil))}</span></div><div class="t"><b>30+</b><span>${esc(t(TXT.fib))}</span></div><div class="t"><b>10,000</b><span>${esc(t(TXT.steps10))}</span></div></div>
   <div class="box" style="margin-bottom:14px"><h3>${esc(t(TXT.weekGlance))}</h3>${glance}</div>
   <div class="grid2"><div class="box"><h3>${esc(t(TXT.grocery))}</h3><div class="tblwrap"><table><thead><tr><th>${esc(t(TXT.item))}</th><th>${esc(t(TXT.qty))}</th></tr></thead><tbody>${GROCERY.map(([a,b])=>`<tr><td>${esc(t(a))}</td><td class="num">${esc(t(b))}</td></tr>`).join("")}</tbody></table></div></div>
   <div style="display:grid;gap:14px;align-content:start"><div class="box"><h3>${esc(t(TXT.prep))}</h3><ol class="steps">${PREP.map(p=>`<li>${esc(t(p))}</li>`).join("")}</ol></div>
   <div class="box"><h3>${esc(t(TXT.rules))}</h3><ul class="steps" style="padding-left:18px;margin:0;display:grid;gap:4px">${RULES.map(p=>`<li>${esc(t(p))}</li>`).join("")}</ul></div></div></div></div>`;
 }
 function allView(){
-  return `<div class="printall">${DAYS.map(d=>`<section class="dayblock">${dayHead(d)}${MEALS.map(([k,n,tm])=>`<div class="mealblock"><h4>${esc(t(n))} · <span style="font-weight:400;font-size:14px;color:var(--muted)">${esc(t(tm))}</span></h4><div class="dishes">${d[k].map(dishHTML).join("")}</div></div>`).join("")}</section>`).join("")}
+  return `<div class="printall">${DAYS.map(d=>`<section class="dayblock">${dayHead(d)}${MEALS.map(([k,n,tm])=>`<div class="mealblock"><h4>${esc(t(n))} · <span style="font-weight:400;font-size:14px;color:var(--muted)">${esc(t(d.office&&k==="B"?L("Office day: no cooking. Oats jar made the night before, eaten at your desk ~9:15","Office ka din: kuch nahi banana. Oats jar raat ko bana, office mein ~9:15 khao","ऑफिस का दिन: कुछ नहीं बनाना। ओट्स जार रात को बना, ऑफिस में ~9:15 खाएं","ಕಚೇರಿ ದಿನ: ಅಡುಗೆ ಬೇಡ. ಹಿಂದಿನ ರಾತ್ರಿಯ ಓಟ್ಸ್ ಜಾರ್, ಕಚೇರಿಯಲ್ಲಿ ~9:15"):tm))}</span></h4><div class="dishes">${d[k].map(dishHTML).join("")}</div></div>`).join("")}</section>`).join("")}
   <section class="dayblock">${dailyView()}</section><section class="dayblock">${summaryView()}</section>${lang==="en"?`<section class="dayblock">${routineView()}</section>`:""}<section class="dayblock">${shopView("sun")}</section><section class="dayblock">${shopView("wed")}</section></div>`;
 }
 function render(){
@@ -513,7 +520,7 @@ function render(){
   document.getElementById("app").innerHTML=`
   <header class="top"><div><h1>Chandan's Kitchen Plan</h1><p class="sub">${esc(t(TXT.sub))}</p></div>
   ${PRINT?"":`<div class="langs" role="group" aria-label="Language">${LANGS.map(([k,n])=>`<button data-lang="${k}" aria-pressed="${lang===k}">${n}</button>`).join("")}</div>`}</header>
-  ${PRINT?"":`<div class="navwrap">${[tabs.slice(0,tabs.findIndex(x=>x[0]==="sep")),tabs.slice(tabs.findIndex(x=>x[0]==="sep")+1)].map((row,ri)=>`<nav class="days${ri?" extra":""}" role="tablist">${row.map(x=>x[0]==="sep"?`<span class="sep"></span>`:`<button role="tab" data-day="${x[0]}" aria-selected="${state.day===x[0]}">${esc(x[1])}${!DAYS.find(d=>d.id===x[0])?`<small>${esc(x[2])}</small>`:`<small>${esc(t(DAYS.find(d=>d.id===x[0]).cook?TXT.cookDay:TXT.selfDay).split("·")[0].trim())}</small>`}</button>`).join("")}</nav>`).join("")}</div>`}
+  ${PRINT?"":`<div class="navwrap">${[tabs.slice(0,tabs.findIndex(x=>x[0]==="sep")),tabs.slice(tabs.findIndex(x=>x[0]==="sep")+1)].map((row,ri)=>`<nav class="days${ri?" extra":""}" role="tablist">${row.map(x=>x[0]==="sep"?`<span class="sep"></span>`:`<button role="tab" data-day="${x[0]}" aria-selected="${state.day===x[0]}">${esc(x[1])}${!DAYS.find(d=>d.id===x[0])?`<small>${esc(x[2])}</small>`:`<small>${esc(t((d=>d.office?TXT.officeDay:d.cook?TXT.cookDay:TXT.selfDay)(DAYS.find(d=>d.id===x[0]))).split("·")[0].trim())}</small>`}</button>`).join("")}</nav>`).join("")}</div>`}
   ${body}`;
   try{localStorage.setItem("kp-state",JSON.stringify(state));localStorage.setItem("kp-lang",lang)}catch(e){}
 }
